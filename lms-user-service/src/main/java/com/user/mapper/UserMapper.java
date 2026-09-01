@@ -5,6 +5,7 @@ import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import com.user.dto.request.CreateUserRequest;
 import com.user.dto.request.UpdateUserRequest;
 import com.user.dto.request.UserRegistrationRequest;
 import com.user.dto.response.UserResponse;
@@ -21,7 +22,7 @@ import com.user.entity.User;
         })
 public interface UserMapper {  
 
-    User toEntity(UserRegistrationRequest request);
+    User toEntity(CreateUserRequest request);
 
     User toEntity(UpdateUserRequest request);
 
