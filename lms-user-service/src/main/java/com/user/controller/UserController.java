@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.user.dto.request.CreateRoleRequest;
@@ -36,7 +37,7 @@ public class UserController {
 	private final UserService userService;
 
 	@PostMapping("/createuser")
-	public ResponseEntity<UserResponse> createUser(@Valid @RequestBody  CreateUserRequest request,Long id){
+	public ResponseEntity<UserResponse> createUser(@Valid @RequestBody  CreateUserRequest request,@RequestParam Long id){
 		
 		log.info("Rest Reqest : Create User");
 		
@@ -45,7 +46,7 @@ public class UserController {
 	}
 	
 	@PutMapping("/{id}/updateuser")
-	public ResponseEntity<UserResponse> updateRole(@PathVariable Long id,@RequestBody UpdateUserRequest request){
+	public ResponseEntity<UserResponse> updateUser(@PathVariable Long id,@RequestBody UpdateUserRequest request){
 		
 		log.info("Rest Reqest : Update User");
 		
@@ -53,7 +54,7 @@ public class UserController {
 		return ResponseEntity.ok(userService.updateUser(id, request));
 	}
 	
-	@GetMapping("/getUserById")
+	@GetMapping("/{id}")
 	public ResponseEntity<UserResponse> getUserById(@PathVariable Long id){
 		
 		log.info("Rest Request: getting user by Id");
@@ -62,7 +63,7 @@ public class UserController {
 	}
 
 	@GetMapping("/getAllUsers")
-	public ResponseEntity<List<UserResponse>> getAllRoles(){
+	public ResponseEntity<List<UserResponse>> getAllUsers(){
 		
 		log.info("Rest Request: getting All Users");
 		return ResponseEntity.ok(userService.getAllUsers());

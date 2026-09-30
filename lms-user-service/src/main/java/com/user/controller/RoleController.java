@@ -50,7 +50,7 @@ public class RoleController {
 		return ResponseEntity.ok(roleService.updateRole(id, request));
 	}
 	
-	@GetMapping("/getRoleById")
+	@GetMapping("/{id}")
 	public ResponseEntity<RoleResponse> getRoleById(@PathVariable Long id){
 		
 		log.info("Rest Request: getting role by Id");

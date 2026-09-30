@@ -32,43 +32,45 @@
   
   @Override 
   public RoleResponse createRole(CreateRoleRequest request) {
-  
-  log.info("creating new role with name {}",request.getRoleName());
-  
-  
-  
-  // Map Request to Entity Role role = roleMapper.toEntity(request);
-  
-  // branch set Active role.setActive(true);
-  
-  // save branch and take branch in return role = roleRepository.save(role);
-  
-  log.info("Role Successfully Created");
-return null;
-  
-  // return branchMapper return roleMapper.toResponse(role);
-  
-  
+
+      log.info("Creating new role with name {}", request.getRoleName());
+
+      Role role = roleMapper.toEntity(request);
+
+      role.setActive(true);
+
+      role = roleRepository.save(role);
+
+      log.info("Role Successfully Created");
+
+      return roleMapper.toResponse(role);
   }
   
-  @Override public RoleResponse updateRole(Long id, UpdateRoleRequest request)
-  {
-  
-  log.info("Updating role");
-  
-  Role role = roleRepository.findById(id).orElseThrow(() -> new
-  ResourceNotFoundException("Resource not found"));
-  roleMapper.toResponse(role);
-  
-  if(roleRepository.existsByRoleName(request.getRoleName())) { throw new
-  DuplicateResourceException("Role name already exists"); }
-  role.setRoleName(request.getRoleName());
-  role.setDescription(request.getDescription());
-  
-  roleRepository.save(role);
-  
-  log.info("role updated Successfully"); return roleMapper.toResponse(role); }
-  
+  @Override
+  public RoleResponse updateRole(Long id, UpdateRoleRequest request) {
+
+      log.info("Updating role with id {}", id);
+
+      Role role = roleRepository.findById(id)
+              .orElseThrow(() ->
+                      new ResourceNotFoundException("Role with id " + id + " not found"));
+
+      // Check if role name already exists
+      if (roleRepository.existsByRoleName(request.getRoleName())
+              && !role.getRoleName().equals(request.getRoleName())) {
+
+          throw new DuplicateResourceException("Role name already exists");
+      }
+
+      role.setRoleName(request.getRoleName());
+      role.setDescription(request.getDescription());
+
+      Role updatedRole = roleRepository.save(role);
+
+      log.info("Role updated successfully with id {}", id);
+
+      return roleMapper.toResponse(updatedRole);
+  }
   @Override public RoleResponse getRoleById(Long id) {
   
   log.info("finding role by id");

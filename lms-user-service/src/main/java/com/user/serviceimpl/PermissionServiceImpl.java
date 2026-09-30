@@ -48,7 +48,7 @@ public class PermissionServiceImpl implements PermissionService {
 		// save branch and take branch in return permission =
 		 Permission permission1 = permissionRepository.save(permission);
 
-		log.info("Role Successfully Created");
+		log.info("Permission Successfully Created");
 
 		return permissionMapper.toResponse(permission1);
 
@@ -79,7 +79,7 @@ public class PermissionServiceImpl implements PermissionService {
 		log.info("Finding Permission By Id");
 
 		Permission permission = permissionRepository.findById(id)
-				.orElseThrow(() -> new ResourceNotFoundException("Branch with given id not exist"));
+				.orElseThrow(() -> new ResourceNotFoundException("Permission  with given id not exist"));
 
 		return permissionMapper.toResponse(permission);
 

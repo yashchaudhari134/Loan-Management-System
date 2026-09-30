@@ -36,7 +36,7 @@ public class PermissionController {
 	@PostMapping("/createPermission")
 	public ResponseEntity<PermissionResponse> createPermission(@Valid @RequestBody CreatePermissionRequest request){
 		
-		log.info("Rest Request : Create Permissison");							//
+		log.info("Rest Request : Create Permission");							//
 		
 		PermissionResponse response = permissionService.createPermission(request);
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
@@ -52,7 +52,7 @@ public class PermissionController {
 	}
 
 	@GetMapping("/{id}")
-	public ResponseEntity<PermissionResponse> getPermissionById(Long id){
+	public ResponseEntity<PermissionResponse> getPermissionById(@PathVariable Long id){
 		
 		log.info("Rest Request : Get Permission By Id {}",id);
 		
